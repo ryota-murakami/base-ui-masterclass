@@ -37,13 +37,19 @@
     "reset": "Reset",
     "solutionIndicator": "Showing reference solution — click \"My Code\" to return to your code",
     "notFound": "Exercise \"{id}\" not found.",
-    "allTestsPassed": "All tests passed!",
-    "testsFailed": "{count} test(s) failed",
+    "allTestsPassed": "All {count} tests passed!",
+    "testsFailed": "{passed} of {total} tests passed",
     "markComplete": "Mark Complete",
     "completed": "Completed",
     "completing": "Saving...",
     "runningTests": "Running tests...",
-    "completionToast": "Exercise completed! Great work."
+    "completionToast": "Exercise completed! Great work.",
+    "stuckPrompt": "Still stuck? View the solution",
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    }
   },
   "dashboard": {
     "lessonsNoExercises": "{count} lessons (no exercises)",

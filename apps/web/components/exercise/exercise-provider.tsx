@@ -39,6 +39,8 @@ export async function ExerciseProvider({ exerciseId }: ExerciseProviderProps) {
   return (
     <ExerciseSandpack
       exerciseId={exercise.meta.id}
+      title={exercise.meta.title[locale] ?? exercise.meta.title.en}
+      difficulty={exercise.meta.difficulty}
       initialCode={exercise.files.initial}
       solutionCode={exercise.files.solution}
       testCode={exercise.files.tests}
