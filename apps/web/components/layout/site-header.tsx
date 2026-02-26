@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getSession } from "@/lib/auth";
 import { UserMenu } from "./user-menu";
+import { LocaleSwitcher } from "./locale-switcher";
 
 /**
  * Global navigation header rendered in the locale layout.
@@ -16,20 +16,12 @@ import { UserMenu } from "./user-menu";
  * <SiteHeader />
  */
 export async function SiteHeader() {
-  const [session, locale, t, tCommon, reqHeaders] = await Promise.all([
+  const [session, locale, t, tCommon] = await Promise.all([
     getSession().catch(() => null),
     getLocale(),
     getTranslations("nav"),
     getTranslations("common"),
-    headers(),
   ]);
-
-  const altLocale = locale === "en" ? "ja" : "en";
-  const altLocaleLabel = locale === "en" ? "JA" : "EN";
-
-  // Build locale-switched path preserving the current page
-  const pathname = reqHeaders.get("x-pathname") ?? reqHeaders.get("x-invoke-path") ?? `/${locale}`;
-  const altPath = pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${altLocale}`) || `/${altLocale}`;
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md">
@@ -64,13 +56,8 @@ export async function SiteHeader() {
             </>
           )}
 
-          {/* Locale switcher */}
-          <Link
-            href={altPath}
-            className="inline-flex items-center min-h-[44px] px-2 text-xs font-mono text-text-muted hover:text-accent transition-colors"
-          >
-            {altLocaleLabel}
-          </Link>
+          {/* Locale switcher (Client Component — uses usePathname to preserve current path) */}
+          <LocaleSwitcher />
 
           {/* User area */}
           {session?.user ? (

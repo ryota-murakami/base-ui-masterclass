@@ -59,6 +59,11 @@
     "dashboard": "Dashboard",
     "modules": "Modules"
   },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist or may have been moved.",
+    "goHome": "Go Home"
+  },
   "paywall": {
     "signInTitle": "Sign in to access this lesson",
     "signInDescription": "This is a premium lesson. Sign in with your account and verify your license to continue.",
