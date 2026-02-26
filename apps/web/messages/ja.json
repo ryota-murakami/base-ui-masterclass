@@ -37,13 +37,19 @@
     "reset": "リセット",
     "solutionIndicator": "参考解答を表示中 — 自分のコードに戻すには「自分のコード」をクリック",
     "notFound": "エクササイズ「{id}」が見つかりません。",
-    "allTestsPassed": "全テスト合格！",
-    "testsFailed": "{count}件のテストが失敗しました",
+    "allTestsPassed": "全{count}件のテストに合格！",
+    "testsFailed": "{total}件中{passed}件のテストに合格",
     "markComplete": "完了にする",
     "completed": "完了済み",
     "completing": "保存中...",
     "runningTests": "テスト実行中...",
-    "completionToast": "エクササイズ完了！お疲れ様でした。"
+    "completionToast": "エクササイズ完了！お疲れ様でした。",
+    "stuckPrompt": "まだ解けない？解答を見る",
+    "difficulty": {
+      "beginner": "初級",
+      "intermediate": "中級",
+      "advanced": "上級"
+    }
   },
   "dashboard": {
     "lessonsNoExercises": "{count}レッスン（演習なし）",
@@ -52,6 +58,11 @@
   "nav": {
     "dashboard": "ダッシュボード",
     "modules": "モジュール"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "description": "お探しのページは存在しないか、移動した可能性があります。",
+    "goHome": "ホームに戻る"
   },
   "paywall": {
     "signInTitle": "このレッスンにアクセスするにはログインが必要です",
