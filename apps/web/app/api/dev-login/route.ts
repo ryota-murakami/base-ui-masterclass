@@ -26,11 +26,11 @@ function signCookieValue(value: string, secret: string): string {
  * GET /api/dev-login — Creates a dev user with purchase and sets a signed session cookie.
  * Only available in non-production environments. Returns 404 in production.
  *
- * Usage: Open http://localhost:3000/api/dev-login in your browser.
+ * Usage: Open http://localhost:3741/api/dev-login in your browser.
  * You will be redirected to /dashboard as an authenticated user with full course access.
  *
  * @example
- * // Browser: navigate to http://localhost:3000/api/dev-login
+ * // Browser: navigate to http://localhost:3741/api/dev-login
  * // → Creates/reuses dev@localhost user
  * // → Creates session + signed cookie
  * // → Creates purchase record (active)
@@ -86,7 +86,7 @@ export async function GET() {
   });
 
   const signedValue = signCookieValue(token, secret);
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3741";
   const response = NextResponse.redirect(new URL("/dashboard", baseUrl));
 
   response.cookies.set(SESSION_COOKIE_NAME, signedValue, {

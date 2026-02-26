@@ -83,7 +83,7 @@ export async function createTestSession(userId: string) {
 
   // BetterAuth expects signed cookies: `token.base64(hmac-sha256(token, secret))`
   const signedValue = signCookieValue(token, secret);
-  const baseUrl = process.env.PLAYWRIGHT_BASE_URL || "http://localhost:3000";
+  const baseUrl = process.env.PLAYWRIGHT_BASE_URL || "http://localhost:3741";
   const parsedUrl = new URL(baseUrl);
 
   return [

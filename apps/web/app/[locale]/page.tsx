@@ -9,8 +9,8 @@ import { ExternalLink } from "@/components/ui/external-link";
  * Supports EN + JA via next-intl locale detection.
  *
  * @example
- * // Visit http://localhost:3000 to see the full marketing page
- * // Visit http://localhost:3000/ja for the Japanese version
+ * // Visit http://localhost:3741 to see the full marketing page
+ * // Visit http://localhost:3741/ja for the Japanese version
  */
 export default async function HomePage() {
   const locale = (await getLocale()) as Locale;

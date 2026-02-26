@@ -7,7 +7,7 @@
  */
 
 // Provide default env vars expected by application code
-process.env.NEXT_PUBLIC_APP_URL = "http://localhost:3000";
+process.env.NEXT_PUBLIC_APP_URL = "http://localhost:3741";
 process.env.AUTH_GITHUB_ID = "test-github-id";
 process.env.AUTH_GITHUB_SECRET = "test-github-secret";
 process.env.AUTH_GOOGLE_ID = "test-google-id";
