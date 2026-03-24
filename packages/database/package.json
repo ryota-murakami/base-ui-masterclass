@@ -11,10 +11,12 @@
     "build": "echo 'No build step for database package'"
   },
   "dependencies": {
-    "@prisma/client": "^6.4.1"
+    "@prisma/adapter-pg": "^7.5.0",
+    "@prisma/client": "^7.5.0",
+    "dotenv": "^17.3.1"
   },
   "devDependencies": {
-    "prisma": "^6.4.1",
-    "typescript": "^5.7.3"
+    "prisma": "^7.5.0",
+    "typescript": "^5.9.3"
   }
 }

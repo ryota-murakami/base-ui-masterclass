@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 const STORAGE_PREFIX = "bum-exercise-";
 
@@ -25,21 +25,20 @@ export function useExercisePersistence(
   const key = `${STORAGE_PREFIX}${exerciseId}`;
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const [hasSavedCode, setHasSavedCode] = useState(false);
-  const [code, setCodeState] = useState(initialCode);
-
-  // Load saved code on mount
-  useEffect(() => {
+  const [hasSavedCode, setHasSavedCode] = useState(() => {
     try {
-      const saved = localStorage.getItem(key);
-      if (saved) {
-        setCodeState(saved);
-        setHasSavedCode(true);
-      }
+      return localStorage.getItem(key) !== null;
     } catch {
-      // localStorage unavailable (SSR, private browsing)
+      return false;
     }
-  }, [key]);
+  });
+  const [code, setCodeState] = useState(() => {
+    try {
+      return localStorage.getItem(key) ?? initialCode;
+    } catch {
+      return initialCode;
+    }
+  });
 
   // Debounced write to localStorage
   const updateCode = useCallback(

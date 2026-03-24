@@ -132,10 +132,10 @@ export async function createTestPurchase(userId: string, email: string) {
 export async function cleanupTestUser(userId: string) {
   await prisma.purchase
     .deleteMany({ where: { userId } })
-    .catch((e) => console.warn(`[E2E cleanup] Failed to delete purchases for ${userId}:`, e.message));
+    .catch((e: Error) => console.warn(`[E2E cleanup] Failed to delete purchases for ${userId}:`, e.message));
   await prisma.user
     .delete({ where: { id: userId } })
-    .catch((e) => console.warn(`[E2E cleanup] Failed to delete user ${userId}:`, e.message));
+    .catch((e: Error) => console.warn(`[E2E cleanup] Failed to delete user ${userId}:`, e.message));
 }
 
 export { prisma };
