@@ -209,7 +209,11 @@ export function ExerciseSandpack({
 
   const handleTestComplete = useCallback(
     (specs: Record<string, { tests: Record<string, { status: string }>; describes: Record<string, unknown>; error?: unknown }>) => {
-      setTestResult(summarizeSpecs(specs));
+      // Defer state update to avoid setState-during-render warning.
+      // SandpackTests calls onComplete during its render phase.
+      queueMicrotask(() => {
+        setTestResult(summarizeSpecs(specs));
+      });
     },
     [],
   );
